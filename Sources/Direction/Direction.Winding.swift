@@ -49,3 +49,6 @@ extension Direction.Winding {
 
     public typealias Value<Payload: ~Copyable & ~Escapable> = Pair<Direction.Winding, Payload>
 }
+
+@available(*, deprecated, renamed: "Direction.Winding")
+public typealias Winding = Direction.Winding

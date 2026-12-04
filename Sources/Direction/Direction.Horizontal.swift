@@ -49,3 +49,6 @@ extension Direction.Horizontal: Swift::CustomStringConvertible {
         }
     }
 }
+
+@available(*, deprecated, renamed: "Direction.Horizontal")
+public typealias Horizontal = Direction.Horizontal

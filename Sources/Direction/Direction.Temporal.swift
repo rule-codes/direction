@@ -49,3 +49,6 @@ extension Direction.Temporal: Swift::CustomStringConvertible {
         }
     }
 }
+
+@available(*, deprecated, renamed: "Direction.Temporal")
+public typealias Temporal = Direction.Temporal

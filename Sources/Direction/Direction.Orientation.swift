@@ -55,3 +55,12 @@ extension Direction.Orientation {
 
     public typealias Value<Scalar: ~Copyable & ~Escapable> = Direction.Oriented<Self, Scalar>
 }
+
+@available(*, deprecated, renamed: "Direction.Orientation")
+public typealias Orientation = Direction.Orientation
+
+@available(*, deprecated, renamed: "Direction.Oriented")
+public typealias Oriented<
+    O: Direction.Orientation,
+    Scalar: ~Copyable & ~Escapable
+> = Direction.Oriented<O, Scalar>
