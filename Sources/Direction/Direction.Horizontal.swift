@@ -1,14 +1,17 @@
-public enum Horizontal: Sendable, Hashable, CaseIterable {
+extension Direction {
 
-    case rightward
+    public enum Horizontal: Sendable, Hashable, CaseIterable {
 
-    case leftward
+        case rightward
+
+        case leftward
+    }
 }
 
-extension Horizontal {
+extension Direction.Horizontal {
 
     @inlinable
-    public static func opposite(of orientation: Horizontal) -> Horizontal {
+    public static func opposite(of orientation: Self) -> Self {
         switch orientation {
         case .rightward: return .leftward
         case .leftward: return .rightward
@@ -16,15 +19,15 @@ extension Horizontal {
     }
 }
 
-extension Horizontal {
+extension Direction.Horizontal {
 
     @inlinable
-    public var opposite: Horizontal {
+    public var opposite: Self {
         Self.opposite(of: self)
     }
 }
 
-extension Horizontal {
+extension Direction.Horizontal {
 
     @inlinable
     public var isRightward: Bool { self == .rightward }
@@ -34,10 +37,10 @@ extension Horizontal {
 }
 
 #if !hasFeature(Embedded)
-    extension Horizontal: Swift::Codable {}
+    extension Direction.Horizontal: Swift::Codable {}
 #endif
 
-extension Horizontal: Swift::CustomStringConvertible {
+extension Direction.Horizontal: Swift::CustomStringConvertible {
 
     public var description: String {
         switch self {

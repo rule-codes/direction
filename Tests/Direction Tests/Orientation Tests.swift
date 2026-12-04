@@ -10,86 +10,86 @@ extension `Orientation Tests` {
 
         @Test
         func `All orientation types conform to Orientation`() {
-            func checkOrientation<T: Orientation>(_: T.Type) {
+            func checkOrientation<T: Direction.Orientation>(_: T.Type) {
                 #expect(T.allCases.count == 2)
             }
 
             checkOrientation(Direction.self)
-            checkOrientation(Horizontal.self)
-            checkOrientation(Vertical.self)
-            checkOrientation(Depth.self)
-            checkOrientation(Temporal.self)
+            checkOrientation(Direction.Horizontal.self)
+            checkOrientation(Direction.Vertical.self)
+            checkOrientation(Direction.Depth.self)
+            checkOrientation(Direction.Temporal.self)
         }
 
         @Test
         func `Opposite is an involution`() {
-            func checkInvolution<T: Orientation>(_ value: T) {
+            func checkInvolution<T: Direction.Orientation>(_ value: T) {
                 #expect(value.opposite.opposite == value)
                 #expect(!(!value) == value)
             }
 
             checkInvolution(Direction.positive)
             checkInvolution(Direction.negative)
-            checkInvolution(Horizontal.rightward)
-            checkInvolution(Horizontal.leftward)
-            checkInvolution(Vertical.upward)
-            checkInvolution(Vertical.downward)
-            checkInvolution(Depth.forward)
-            checkInvolution(Depth.backward)
-            checkInvolution(Temporal.future)
-            checkInvolution(Temporal.past)
+            checkInvolution(Direction.Horizontal.rightward)
+            checkInvolution(Direction.Horizontal.leftward)
+            checkInvolution(Direction.Vertical.upward)
+            checkInvolution(Direction.Vertical.downward)
+            checkInvolution(Direction.Depth.forward)
+            checkInvolution(Direction.Depth.backward)
+            checkInvolution(Direction.Temporal.future)
+            checkInvolution(Direction.Temporal.past)
         }
 
         @Test
         func `All orientations are isomorphic to Direction`() {
 
-            #expect(Horizontal(direction: .positive) == .rightward)
-            #expect(Vertical(direction: .positive) == .upward)
-            #expect(Depth(direction: .positive) == .forward)
-            #expect(Temporal(direction: .positive) == .future)
+            #expect(Direction.Horizontal(direction: .positive) == .rightward)
+            #expect(Direction.Vertical(direction: .positive) == .upward)
+            #expect(Direction.Depth(direction: .positive) == .forward)
+            #expect(Direction.Temporal(direction: .positive) == .future)
 
-            #expect(Horizontal(direction: .negative) == .leftward)
-            #expect(Vertical(direction: .negative) == .downward)
-            #expect(Depth(direction: .negative) == .backward)
-            #expect(Temporal(direction: .negative) == .past)
+            #expect(Direction.Horizontal(direction: .negative) == .leftward)
+            #expect(Direction.Vertical(direction: .negative) == .downward)
+            #expect(Direction.Depth(direction: .negative) == .backward)
+            #expect(Direction.Temporal(direction: .negative) == .past)
         }
 
         @Test
         func `Direction property recovers the underlying direction`() {
-            #expect(Horizontal.rightward.direction == .positive)
-            #expect(Horizontal.leftward.direction == .negative)
-            #expect(Vertical.upward.direction == .positive)
-            #expect(Vertical.downward.direction == .negative)
-            #expect(Depth.forward.direction == .positive)
-            #expect(Depth.backward.direction == .negative)
-            #expect(Temporal.future.direction == .positive)
-            #expect(Temporal.past.direction == .negative)
+            #expect(Direction.Horizontal.rightward.direction == .positive)
+            #expect(Direction.Horizontal.leftward.direction == .negative)
+            #expect(Direction.Vertical.upward.direction == .positive)
+            #expect(Direction.Vertical.downward.direction == .negative)
+            #expect(Direction.Depth.forward.direction == .positive)
+            #expect(Direction.Depth.backward.direction == .negative)
+            #expect(Direction.Temporal.future.direction == .positive)
+            #expect(Direction.Temporal.past.direction == .negative)
         }
 
         @Test
         func `Round-trip through Direction preserves value`() {
-            func checkRoundTrip<T: Orientation>(_ value: T) {
+            func checkRoundTrip<T: Direction.Orientation>(_ value: T) {
                 let dir = value.direction
                 let back = T(direction: dir)
                 #expect(back == value)
             }
 
-            checkRoundTrip(Horizontal.rightward)
-            checkRoundTrip(Horizontal.leftward)
-            checkRoundTrip(Vertical.upward)
-            checkRoundTrip(Vertical.downward)
-            checkRoundTrip(Depth.forward)
-            checkRoundTrip(Depth.backward)
-            checkRoundTrip(Temporal.future)
-            checkRoundTrip(Temporal.past)
+            checkRoundTrip(Direction.Horizontal.rightward)
+            checkRoundTrip(Direction.Horizontal.leftward)
+            checkRoundTrip(Direction.Vertical.upward)
+            checkRoundTrip(Direction.Vertical.downward)
+            checkRoundTrip(Direction.Depth.forward)
+            checkRoundTrip(Direction.Depth.backward)
+            checkRoundTrip(Direction.Temporal.future)
+            checkRoundTrip(Direction.Temporal.past)
         }
 
         @Test
         func `Boolean construction selects the corresponding orientation case`() {
             #expect(Direction(true) == .positive)
             #expect(Direction(false) == .negative)
-            #expect(Horizontal(true) == .rightward)
-            #expect(Horizontal(false) == .leftward)
+            #expect(Direction.Horizontal(true) == .rightward)
+            #expect(Direction.Horizontal(false) == .leftward)
         }
 
         @Test
@@ -99,37 +99,37 @@ extension `Orientation Tests` {
             #expect(Direction.negative.isNegative)
             #expect(!Direction.negative.isPositive)
 
-            #expect(Horizontal.rightward.isPositive)
-            #expect(Horizontal.leftward.isNegative)
+            #expect(Direction.Horizontal.rightward.isPositive)
+            #expect(Direction.Horizontal.leftward.isNegative)
         }
 
         @Test
         func `Generic function works on any Orientation`() {
-            func flip<T: Orientation>(_ orientation: T) -> T {
+            func flip<T: Direction.Orientation>(_ orientation: T) -> T {
                 !orientation
             }
 
             #expect(flip(Direction.positive) == .negative)
-            #expect(flip(Horizontal.rightward) == .leftward)
-            #expect(flip(Vertical.upward) == .downward)
-            #expect(flip(Depth.forward) == .backward)
-            #expect(flip(Temporal.future) == .past)
+            #expect(flip(Direction.Horizontal.rightward) == .leftward)
+            #expect(flip(Direction.Vertical.upward) == .downward)
+            #expect(flip(Direction.Depth.forward) == .backward)
+            #expect(flip(Direction.Temporal.future) == .past)
         }
 
         @Test
         func `Conversion through Direction preserves orientation across types`() {
-            func convert<From: Orientation, To: Orientation>(
+            func convert<From: Direction.Orientation, To: Direction.Orientation>(
                 _ from: From,
                 to _: To.Type
             ) -> To {
                 To(direction: from.direction)
             }
 
-            let horizontal: Horizontal = .rightward
-            let vertical: Vertical = convert(horizontal, to: Vertical.self)
+            let horizontal: Direction.Horizontal = .rightward
+            let vertical: Direction.Vertical = convert(horizontal, to: Direction.Vertical.self)
             #expect(vertical == .upward)
 
-            let depth: Depth = convert(vertical, to: Depth.self)
+            let depth: Direction.Depth = convert(vertical, to: Direction.Depth.self)
             #expect(depth == .forward)
         }
     }
@@ -142,10 +142,10 @@ extension `Orientation Tests`.`Orientations preserve opposition and conversions 
         func `Enum Direction and struct orientations are isomorphic`() {
 
             for dir in Direction.allCases {
-                let h = Horizontal(direction: dir)
-                let v = Vertical(direction: dir)
-                let d = Depth(direction: dir)
-                let t = Temporal(direction: dir)
+                let h = Direction.Horizontal(direction: dir)
+                let v = Direction.Vertical(direction: dir)
+                let d = Direction.Depth(direction: dir)
+                let t = Direction.Temporal(direction: dir)
 
                 #expect(h.direction == dir)
                 #expect(v.direction == dir)
@@ -157,13 +157,13 @@ extension `Orientation Tests`.`Orientations preserve opposition and conversions 
         @Test
         func `Struct wrapping enables composition`() {
 
-            let h: Horizontal = .rightward
+            let h: Direction.Horizontal = .rightward
 
             let dir = h.direction
             #expect(dir == .positive)
 
             #expect(h.direction.sign == 1)
-            #expect(Horizontal.leftward.direction.sign == -1)
+            #expect(Direction.Horizontal.leftward.direction.sign == -1)
         }
     }
 }

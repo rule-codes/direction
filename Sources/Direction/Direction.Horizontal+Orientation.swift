@@ -1,4 +1,4 @@
-extension Horizontal: Orientation {
+extension Direction.Horizontal: Direction.Orientation {
 
     @inlinable
     public var direction: Direction {

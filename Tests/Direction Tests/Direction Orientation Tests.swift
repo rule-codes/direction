@@ -110,6 +110,14 @@ extension `Direction Orientation Tests` {
         }
 
         @Test
+        func `init from sign accepts any binary integer`() {
+            #expect(Direction(sign: Int8(-1)) == .negative)
+            #expect(Direction(sign: Int64.min) == .negative)
+            #expect(Direction(sign: UInt8(0)) == .positive)
+            #expect(Direction(sign: UInt.max) == .positive)
+        }
+
+        @Test
         func `init from true creates positive`() {
             #expect(Direction(true) == .positive)
         }

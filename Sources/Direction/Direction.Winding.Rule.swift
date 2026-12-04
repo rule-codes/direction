@@ -1,4 +1,4 @@
-extension Winding {
+extension Direction.Winding {
 
     /// Which winding numbers count as inside a closed curve.
     public enum Rule: Sendable, Hashable, CaseIterable {
@@ -9,10 +9,10 @@ extension Winding {
     }
 }
 
-extension Winding.Rule {
+extension Direction.Winding.Rule {
 
     @inlinable
-    public func contains(_ number: Winding.Number) -> Bool {
+    public func contains(_ number: Direction.Winding.Number) -> Bool {
         switch self {
         case .nonzero: return number.turns != 0
         case .evenodd: return !number.turns.isMultiple(of: 2)
@@ -21,5 +21,5 @@ extension Winding.Rule {
 }
 
 #if !hasFeature(Embedded)
-    extension Winding.Rule: Swift::Codable {}
+    extension Direction.Winding.Rule: Swift::Codable {}
 #endif

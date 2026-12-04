@@ -32,7 +32,7 @@ extension Direction {
     }
 
     @inlinable
-    public init(sign: Int) {
+    public init<Sign: BinaryInteger>(sign: Sign) {
         self = sign >= 0 ? .positive : .negative
     }
 }

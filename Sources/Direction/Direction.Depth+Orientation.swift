@@ -1,4 +1,4 @@
-extension Depth: Orientation {
+extension Direction.Depth: Direction.Orientation {
 
     @inlinable
     public var direction: Direction {

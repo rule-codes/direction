@@ -1,14 +1,17 @@
-public enum Temporal: Sendable, Hashable, CaseIterable {
+extension Direction {
 
-    case future
+    public enum Temporal: Sendable, Hashable, CaseIterable {
 
-    case past
+        case future
+
+        case past
+    }
 }
 
-extension Temporal {
+extension Direction.Temporal {
 
     @inlinable
-    public static func opposite(of orientation: Temporal) -> Temporal {
+    public static func opposite(of orientation: Self) -> Self {
         switch orientation {
         case .future: return .past
         case .past: return .future
@@ -16,15 +19,15 @@ extension Temporal {
     }
 }
 
-extension Temporal {
+extension Direction.Temporal {
 
     @inlinable
-    public var opposite: Temporal {
+    public var opposite: Self {
         Self.opposite(of: self)
     }
 }
 
-extension Temporal {
+extension Direction.Temporal {
 
     @inlinable
     public var isFuture: Bool { self == .future }
@@ -34,10 +37,10 @@ extension Temporal {
 }
 
 #if !hasFeature(Embedded)
-    extension Temporal: Swift::Codable {}
+    extension Direction.Temporal: Swift::Codable {}
 #endif
 
-extension Temporal: Swift::CustomStringConvertible {
+extension Direction.Temporal: Swift::CustomStringConvertible {
 
     public var description: String {
         switch self {

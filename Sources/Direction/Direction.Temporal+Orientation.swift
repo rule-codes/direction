@@ -1,4 +1,4 @@
-extension Temporal: Orientation {
+extension Direction.Temporal: Direction.Orientation {
 
     @inlinable
     public var direction: Direction {

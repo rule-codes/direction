@@ -1,4 +1,4 @@
-extension Winding {
+extension Direction.Winding {
 
     /// How many times a closed curve turns around a point: a signed count of full turns.
     ///
@@ -14,7 +14,7 @@ extension Winding {
     }
 }
 
-extension Winding.Number: ExpressibleByIntegerLiteral {
+extension Direction.Winding.Number: ExpressibleByIntegerLiteral {
 
     @inlinable
     public init(integerLiteral value: Int) {
@@ -22,7 +22,7 @@ extension Winding.Number: ExpressibleByIntegerLiteral {
     }
 }
 
-extension Winding.Number: AdditiveArithmetic {
+extension Direction.Winding.Number: AdditiveArithmetic {
 
     @inlinable
     public static var zero: Self { 0 }
@@ -43,7 +43,7 @@ extension Winding.Number: AdditiveArithmetic {
     }
 }
 
-extension Winding.Number: Comparable {
+extension Direction.Winding.Number: Comparable {
 
     @inlinable
     public static func < (lhs: Self, rhs: Self) -> Bool {
@@ -52,5 +52,5 @@ extension Winding.Number: Comparable {
 }
 
 #if !hasFeature(Embedded)
-    extension Winding.Number: Swift::Codable {}
+    extension Direction.Winding.Number: Swift::Codable {}
 #endif

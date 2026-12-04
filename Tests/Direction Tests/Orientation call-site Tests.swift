@@ -3,10 +3,10 @@ import Testing
 
 @Test
 func `Named orientations need only the Direction import`() {
-    let horizontal: Horizontal = .rightward
-    let vertical: Vertical = .upward
-    let depth: Depth = .forward
-    let temporal: Temporal = .future
+    let horizontal: Direction.Horizontal = .rightward
+    let vertical: Direction.Vertical = .upward
+    let depth: Direction.Depth = .forward
+    let temporal: Direction.Temporal = .future
 
     #expect(horizontal.opposite == .leftward)
     #expect(vertical.opposite == .downward)

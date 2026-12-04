@@ -11,13 +11,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Direction", targets: ["Direction"]),
-
-        .library(
-            name: "Direction Foundation Integration",
-            targets: ["Direction Foundation Integration"]
-        ),
-        .library(name: "Direction Test Support", targets: ["Direction Test Support"]),
+        .library(name: "Direction", targets: ["Direction"])
     ],
     dependencies: [
 
@@ -34,27 +28,11 @@ let package = Package(
             ],
             path: "Sources/Direction"
         ),
-
-        .target(
-            name: "Direction Foundation Integration",
-            dependencies: [
-                .target(name: "Direction")
-            ],
-            path: "Sources/Direction Foundation Integration"
-        ),
-        .target(
-            name: "Direction Test Support",
-            dependencies: [
-                .target(name: "Direction")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Direction Tests",
             dependencies: [
                 .target(name: "Direction"),
                 .product(name: "Pair", package: "pair"),
-                .target(name: "Direction Test Support"),
             ],
             path: "Tests/Direction Tests"
         ),

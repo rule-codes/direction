@@ -1,15 +1,18 @@
 public import Pair
 
-public protocol Orientation: Sendable, Hashable, CaseIterable where AllCases == [Self] {
+extension Direction {
 
-    var opposite: Self { get }
+    public protocol Orientation: Sendable, Hashable, CaseIterable where AllCases == [Self] {
 
-    var direction: Direction { get }
+        var opposite: Self { get }
 
-    init(direction: Direction)
+        var direction: Direction { get }
+
+        init(direction: Direction)
+    }
 }
 
-extension Orientation {
+extension Direction.Orientation {
 
     @inlinable
     public static prefix func ! (value: Self) -> Self {
@@ -22,7 +25,7 @@ extension Orientation {
     }
 }
 
-extension Orientation {
+extension Direction.Orientation {
 
     @inlinable
     public init(_ condition: Bool) {
@@ -40,12 +43,15 @@ extension Orientation {
     }
 }
 
-public typealias Oriented<
-    O: Orientation,
-    Scalar: ~Copyable & ~Escapable
-> = Pair<O, Scalar>
+extension Direction {
 
-extension Orientation {
+    public typealias Oriented<
+        O: Direction.Orientation,
+        Scalar: ~Copyable & ~Escapable
+    > = Pair<O, Scalar>
+}
 
-    public typealias Value<Scalar: ~Copyable & ~Escapable> = Oriented<Self, Scalar>
+extension Direction.Orientation {
+
+    public typealias Value<Scalar: ~Copyable & ~Escapable> = Direction.Oriented<Self, Scalar>
 }

@@ -1,14 +1,17 @@
-public enum Depth: Sendable, Hashable, CaseIterable {
+extension Direction {
 
-    case forward
+    public enum Depth: Sendable, Hashable, CaseIterable {
 
-    case backward
+        case forward
+
+        case backward
+    }
 }
 
-extension Depth {
+extension Direction.Depth {
 
     @inlinable
-    public static func opposite(of orientation: Depth) -> Depth {
+    public static func opposite(of orientation: Self) -> Self {
         switch orientation {
         case .forward: return .backward
         case .backward: return .forward
@@ -16,15 +19,15 @@ extension Depth {
     }
 }
 
-extension Depth {
+extension Direction.Depth {
 
     @inlinable
-    public var opposite: Depth {
+    public var opposite: Self {
         Self.opposite(of: self)
     }
 }
 
-extension Depth {
+extension Direction.Depth {
 
     @inlinable
     public var isForward: Bool { self == .forward }
@@ -34,10 +37,10 @@ extension Depth {
 }
 
 #if !hasFeature(Embedded)
-    extension Depth: Swift::Codable {}
+    extension Direction.Depth: Swift::Codable {}
 #endif
 
-extension Depth: Swift::CustomStringConvertible {
+extension Direction.Depth: Swift::CustomStringConvertible {
 
     public var description: String {
         switch self {
