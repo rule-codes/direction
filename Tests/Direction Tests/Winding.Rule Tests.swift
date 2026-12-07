@@ -29,7 +29,7 @@ extension `Winding.Rule Tests` {
 
         @Test(arguments: Direction.Winding.Rule.allCases)
         func `A rule answers the same for a number and its negation`(rule: Direction.Winding.Rule) {
-            [0, 1, 2, 3, 4].forEach { turns in
+            for turns in [0, 1, 2, 3, 4] {
                 let number = Direction.Winding.Number(turns)
                 #expect(rule.contains(number) == rule.contains(-number))
             }
