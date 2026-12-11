@@ -35,6 +35,12 @@ extension `Winding.Rule Tests` {
             }
         }
 
+        @Test(arguments: [-1, 0, 1])
+        func `The two rules agree on minus one, zero and one`(turns: Int) {
+            let number = Direction.Winding.Number(turns)
+            #expect(Direction.Winding.Rule.nonzero.contains(number) == Direction.Winding.Rule.evenodd.contains(number))
+        }
+
         @Test
         func `The two rules are listed nonzero first`() {
             #expect(Direction.Winding.Rule.allCases == [.nonzero, .evenodd])

@@ -16,5 +16,13 @@ extension `Direction Tests` {
             #expect(Direction(sign: -1) == .negative)
             #expect(Direction(sign: 0) == .positive)
         }
+
+        @Test(arguments: [Direction.positive, Direction.negative], [Direction.positive, Direction.negative])
+        func `Equality, hashing and ordering follow the sign`(_ lhs: Direction, _ rhs: Direction) {
+            #expect((lhs == rhs) == (lhs.sign == rhs.sign))
+            #expect((lhs < rhs) == (lhs.sign < rhs.sign))
+            #expect((lhs <= rhs) == (lhs.sign <= rhs.sign))
+            #expect(lhs.hashValue == lhs.sign.hashValue)
+        }
     }
 }
