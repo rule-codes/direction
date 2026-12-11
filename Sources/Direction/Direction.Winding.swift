@@ -2,7 +2,7 @@ public import Pair
 
 extension Direction {
 
-    public enum Winding: Sendable, Hashable, CaseIterable {
+    @frozen public enum Winding: Sendable, Hashable, CaseIterable {
 
         case clockwise
 

@@ -2,7 +2,7 @@ public import Pair
 
 extension Direction {
 
-    public enum Chirality: Sendable, Hashable, CaseIterable {
+    @frozen public enum Chirality: Sendable, Hashable, CaseIterable {
 
         case left
 

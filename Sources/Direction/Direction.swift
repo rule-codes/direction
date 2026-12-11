@@ -1,4 +1,4 @@
-public enum Direction: Sendable {
+@frozen public enum Direction: Sendable {
 
     case positive
 

@@ -1,7 +1,6 @@
 extension Direction.Winding {
 
-    /// Which winding numbers count as inside a closed curve.
-    public enum Rule: Sendable, Hashable, CaseIterable {
+    @frozen public enum Rule: Sendable, Hashable, CaseIterable {
 
         case nonzero
 

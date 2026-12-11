@@ -1,9 +1,6 @@
 extension Direction.Winding {
 
-    /// How many times a closed curve turns around a point: a signed count of full turns.
-    ///
-    /// Which rotation sense counts as positive is the measurer's convention, not this type's.
-    public struct Number: Sendable, Hashable {
+    @frozen public struct Number: Sendable, Hashable {
 
         public var turns: Int
 

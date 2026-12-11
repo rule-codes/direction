@@ -1,3 +1,4 @@
+import Direction_Test_Support
 import Testing
 
 @testable import Direction
@@ -164,6 +165,34 @@ extension `Orientation Tests`.`Orientations preserve opposition and conversions 
 
             #expect(h.direction.sign == 1)
             #expect(Direction.Horizontal.leftward.direction.sign == -1)
+        }
+    }
+}
+
+extension `Orientation Tests` {
+    @Suite
+    struct `Orientation laws hold for every orientation` {
+
+        @Test
+        func `Laws hold`() {
+            func check<O: Direction.Orientation>(_: O.Type) {
+                let cases = Direction.Laws.cases(O.self)
+                #expect(cases)
+                for value in O.allCases {
+                    let involution = Direction.Laws.involution(value)
+                    let roundTrip = Direction.Laws.roundTrip(value)
+                    let opposition = Direction.Laws.opposition(value)
+                    #expect(involution)
+                    #expect(roundTrip)
+                    #expect(opposition)
+                }
+            }
+
+            check(Direction.self)
+            check(Direction.Horizontal.self)
+            check(Direction.Vertical.self)
+            check(Direction.Depth.self)
+            check(Direction.Temporal.self)
         }
     }
 }

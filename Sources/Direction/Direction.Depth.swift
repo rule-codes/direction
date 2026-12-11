@@ -1,6 +1,6 @@
 extension Direction {
 
-    public enum Depth: Sendable, Hashable, CaseIterable {
+    @frozen public enum Depth: Sendable, Hashable, CaseIterable {
 
         case forward
 

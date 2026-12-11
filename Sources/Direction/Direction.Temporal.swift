@@ -1,6 +1,6 @@
 extension Direction {
 
-    public enum Temporal: Sendable, Hashable, CaseIterable {
+    @frozen public enum Temporal: Sendable, Hashable, CaseIterable {
 
         case future
 

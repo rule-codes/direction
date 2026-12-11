@@ -1,6 +1,6 @@
 extension Direction {
 
-    public enum Horizontal: Sendable, Hashable, CaseIterable {
+    @frozen public enum Horizontal: Sendable, Hashable, CaseIterable {
 
         case rightward
 
