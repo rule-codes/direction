@@ -49,6 +49,3 @@ extension Direction.Vertical: Swift::CustomStringConvertible {
         }
     }
 }
-
-@available(*, deprecated, renamed: "Direction.Vertical")
-public typealias Vertical = Direction.Vertical

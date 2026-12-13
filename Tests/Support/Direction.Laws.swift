@@ -14,7 +14,7 @@ extension Direction.Laws {
     }
 
     @inlinable
-    public static func roundTrip<O: Direction.Orientation>(_ value: O) -> Bool {
+    public static func reconstruction<O: Direction.Orientation>(_ value: O) -> Bool {
         O(direction: value.direction) == value
     }
 

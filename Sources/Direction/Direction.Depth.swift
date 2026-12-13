@@ -49,6 +49,3 @@ extension Direction.Depth: Swift::CustomStringConvertible {
         }
     }
 }
-
-@available(*, deprecated, renamed: "Direction.Depth")
-public typealias Depth = Direction.Depth

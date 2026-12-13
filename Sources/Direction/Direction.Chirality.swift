@@ -54,6 +54,3 @@ extension Direction.Chirality {
 
     public typealias Value<Payload: ~Copyable & ~Escapable> = Pair<Direction.Chirality, Payload>
 }
-
-@available(*, deprecated, renamed: "Direction.Chirality")
-public typealias Chirality = Direction.Chirality

@@ -180,10 +180,10 @@ extension `Orientation Tests` {
                 #expect(cases)
                 for value in O.allCases {
                     let involution = Direction.Laws.involution(value)
-                    let roundTrip = Direction.Laws.roundTrip(value)
+                    let reconstruction = Direction.Laws.reconstruction(value)
                     let opposition = Direction.Laws.opposition(value)
                     #expect(involution)
-                    #expect(roundTrip)
+                    #expect(reconstruction)
                     #expect(opposition)
                 }
             }
