@@ -4,6 +4,14 @@ Use this package when a value needs a two-valued sense along an axis, such as le
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/direction", branch: "main")`
+- `.product(name: "Direction", package: "direction")`
+- `.product(name: "Direction Test Support", package: "direction")`
+
 ## Products
 
 - `Direction` (library)
@@ -21,8 +29,6 @@ Class: atom.
 
 ### Direction
 
-- `Chirality` (typealias)
-- `Depth` (typealias)
 - `Direction` (enum)
 - `Direction.Chirality` (enum)
 - `Direction.Chirality.Value` (typealias)
@@ -37,16 +43,14 @@ Class: atom.
 - `Direction.Winding.Number` (struct)
 - `Direction.Winding.Rule` (enum)
 - `Direction.Winding.Value` (typealias)
-- `Horizontal` (typealias)
-- `Orientation` (typealias)
-- `Oriented` (typealias)
-- `Temporal` (typealias)
-- `Vertical` (typealias)
-- `Winding` (typealias)
+
+### Direction_Test_Support
+
+- `Direction.Laws` (enum)
 
 ## Laws
 
 - `Direction.Laws.cases(_:)`
 - `Direction.Laws.involution(_:)`
 - `Direction.Laws.opposition(_:)`
-- `Direction.Laws.roundTrip(_:)`
+- `Direction.Laws.reconstruction(_:)`
