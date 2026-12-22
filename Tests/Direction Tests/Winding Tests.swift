@@ -1,3 +1,4 @@
+import Direction_Test_Support
 import Testing
 
 @testable import Direction
@@ -97,6 +98,25 @@ extension `Winding Tests` {
         func `Sets distinguish the two Winding cases`() {
             let set: Set<Direction.Winding> = [.clockwise, .counterclockwise, .clockwise]
             #expect(set.count == 2)
+        }
+    }
+}
+
+extension `Winding Tests` {
+    @Suite
+    struct `Winding is an orientation` {
+        @Test
+        func `counterclockwise is the positive sense`() {
+            #expect(Direction.Winding.counterclockwise.direction == .positive)
+            #expect(Direction.Winding.clockwise.direction == .negative)
+        }
+
+        @Test(arguments: Direction.Winding.allCases)
+        func `The orientation laws hold`(value: Direction.Winding) {
+            #expect(Direction.Laws.involution(value))
+            #expect(Direction.Laws.reconstruction(value))
+            #expect(Direction.Laws.opposition(value))
+            #expect(Direction.Laws.cases(Direction.Winding.self))
         }
     }
 }

@@ -11,6 +11,14 @@ extension Direction.Winding {
     }
 }
 
+extension Direction.Winding.Number {
+
+    @inlinable
+    public var winding: Direction.Winding? {
+        turns == 0 ? nil : Direction.Winding(direction: Direction(sign: turns))
+    }
+}
+
 extension Direction.Winding.Number: ExpressibleByIntegerLiteral {
 
     @inlinable

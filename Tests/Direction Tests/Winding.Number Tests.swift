@@ -32,6 +32,13 @@ extension `Winding.Number Tests` {
         }
 
         @Test
+        func `The sign of the count names the sense of the turns`() {
+            #expect((2 as Direction.Winding.Number).winding == .counterclockwise)
+            #expect((-1 as Direction.Winding.Number).winding == .clockwise)
+            #expect(Direction.Winding.Number.zero.winding == nil)
+        }
+
+        @Test
         func `Numbers order as their turns do`() {
             #expect((-1 as Direction.Winding.Number) < 0)
             #expect((0 as Direction.Winding.Number) < 1)

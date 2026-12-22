@@ -1,3 +1,4 @@
+import Direction_Test_Support
 import Testing
 
 @testable import Direction
@@ -102,6 +103,25 @@ extension `Chirality Tests` {
         func `Sets distinguish the two Chirality cases`() {
             let set: Set<Direction.Chirality> = [.left, .right, .left]
             #expect(set.count == 2)
+        }
+    }
+}
+
+extension `Chirality Tests` {
+    @Suite
+    struct `Chirality is an orientation` {
+        @Test
+        func `right is the positive sense`() {
+            #expect(Direction.Chirality.right.direction == .positive)
+            #expect(Direction.Chirality.left.direction == .negative)
+        }
+
+        @Test(arguments: Direction.Chirality.allCases)
+        func `The orientation laws hold`(value: Direction.Chirality) {
+            #expect(Direction.Laws.involution(value))
+            #expect(Direction.Laws.reconstruction(value))
+            #expect(Direction.Laws.opposition(value))
+            #expect(Direction.Laws.cases(Direction.Chirality.self))
         }
     }
 }

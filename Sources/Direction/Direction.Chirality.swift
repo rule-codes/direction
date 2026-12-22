@@ -2,11 +2,11 @@ public import Pair
 
 extension Direction {
 
-    @frozen public enum Chirality: Hashable, CaseIterable {
-
-        case left
+    @frozen public enum Chirality: Sendable, Hashable, CaseIterable {
 
         case right
+
+        case left
     }
 }
 
@@ -26,11 +26,6 @@ extension Direction.Chirality {
     @inlinable
     public var opposite: Self {
         Self.opposite(of: self)
-    }
-
-    @inlinable
-    public static prefix func ! (value: Self) -> Self {
-        Self.opposite(of: value)
     }
 
     @inlinable

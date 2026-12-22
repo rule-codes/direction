@@ -2,11 +2,11 @@ public import Pair
 
 extension Direction {
 
-    @frozen public enum Winding: Hashable, CaseIterable {
-
-        case clockwise
+    @frozen public enum Winding: Sendable, Hashable, CaseIterable {
 
         case counterclockwise
+
+        case clockwise
     }
 }
 
@@ -26,11 +26,6 @@ extension Direction.Winding {
     @inlinable
     public var opposite: Self {
         Self.opposite(of: self)
-    }
-
-    @inlinable
-    public static prefix func ! (value: Self) -> Self {
-        Self.opposite(of: value)
     }
 }
 
