@@ -1,6 +1,6 @@
 extension Direction.Winding {
 
-    @frozen public struct Number: Sendable, Hashable {
+    @frozen public struct Number: Hashable {
 
         public var turns: Int
 

@@ -1,6 +1,6 @@
 extension Direction.Winding {
 
-    @frozen public enum Rule: Sendable, Hashable, CaseIterable {
+    @frozen public enum Rule: Hashable, CaseIterable {
 
         case nonzero
 
