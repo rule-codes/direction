@@ -50,21 +50,6 @@ extension Direction {
     }
 
     @inlinable
-    public static func <= (lhs: Direction, rhs: Direction) -> Bool {
-        lhs.sign <= rhs.sign
-    }
-
-    @inlinable
-    public static func > (lhs: Direction, rhs: Direction) -> Bool {
-        lhs.sign > rhs.sign
-    }
-
-    @inlinable
-    public static func >= (lhs: Direction, rhs: Direction) -> Bool {
-        lhs.sign >= rhs.sign
-    }
-
-    @inlinable
     public func hash(into hasher: inout Hasher) {
         hasher.combine(sign)
     }
