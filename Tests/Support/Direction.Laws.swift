@@ -2,7 +2,6 @@ public import Direction
 
 extension Direction {
 
-    @frozen
     public enum Laws {}
 }
 
