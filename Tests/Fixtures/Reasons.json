@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/Direction/Direction.Winding.Number.swift + arithmetic",
+    "digest": "daefdca1dbdae2b0-f780d2482ba8d4d7",
+    "claim": "precondition",
+    "reason": "AdditiveArithmetic fixes the signature of +: it can neither throw nor return nothing. The sum of the two counts has to fit in an Int; one that does not stops the program, as + of Int does. An exit test holds the exact boundary.",
+    "writer": 9812
+  },
+  {
+    "place": "Sources/Direction/Direction.Winding.Number.swift - arithmetic",
+    "digest": "02e8eef2d33fd1af-f780d2482ba8d4d7",
+    "claim": "precondition",
+    "reason": "AdditiveArithmetic fixes the signature of -: it can neither throw nor return nothing. The difference of the two counts has to fit in an Int; one that does not stops the program, as - of Int does. An exit test holds the exact boundary.",
+    "writer": 9812
+  }
+]

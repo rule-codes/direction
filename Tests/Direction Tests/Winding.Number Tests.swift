@@ -9,7 +9,9 @@ extension `Winding.Number Tests` {
     struct `Winding numbers are signed counts of turns` {
         @Test
         func `A number keeps the turns it was built from`() {
-            #expect(Direction.Winding.Number(Int8(-3)).turns == -3)
+            #expect(Direction.Winding.Number(exactly: -3).turns == -3)
+            #expect(Direction.Winding.Number(exactly: .max).turns == .max)
+            #expect(Direction.Winding.Number(exactly: .min).turns == .min)
             #expect((2 as Direction.Winding.Number).turns == 2)
             #expect(Direction.Winding.Number.zero.turns == 0)
         }
@@ -24,11 +26,31 @@ extension `Winding.Number Tests` {
         }
 
         @Test
-        func `Negation reverses the count`() {
+        func `Subtracting from zero reverses the count`() {
             let two: Direction.Winding.Number = 2
-            #expect(-two == Direction.Winding.Number(-2))
-            #expect(-(-two) == two)
-            #expect(two + -two == .zero)
+            #expect(.zero - two == Direction.Winding.Number(exactly: -2))
+            #expect(.zero - (.zero - two) == two)
+            #expect(two + (.zero - two) == .zero)
+        }
+
+        @Test
+        func `Sums and differences reach the largest and the smallest count`() {
+            #expect(Direction.Winding.Number(exactly: .max - 1) + 1 == Direction.Winding.Number(exactly: .max))
+            #expect(Direction.Winding.Number(exactly: .min + 1) - 1 == Direction.Winding.Number(exactly: .min))
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `A sum past the largest count stops the program`() async {
+            await #expect(processExitsWith: .failure) {
+                print(Direction.Winding.Number(exactly: .max) + 1)
+            }
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `A difference past the smallest count stops the program`() async {
+            await #expect(processExitsWith: .failure) {
+                print(Direction.Winding.Number(exactly: .min) - 1)
+            }
         }
 
         @Test

@@ -5,8 +5,8 @@ extension Direction.Winding {
         public var turns: Int
 
         @inlinable
-        public init<Source: BinaryInteger>(_ turns: Source) {
-            self.turns = Int(turns)
+        public init(exactly turns: Int) {
+            self.turns = turns
         }
     }
 }
@@ -34,17 +34,12 @@ extension Direction.Winding.Number: AdditiveArithmetic {
 
     @inlinable
     public static func + (lhs: Self, rhs: Self) -> Self {
-        Self(lhs.turns + rhs.turns)
+        Self(exactly: lhs.turns + rhs.turns)
     }
 
     @inlinable
     public static func - (lhs: Self, rhs: Self) -> Self {
-        Self(lhs.turns - rhs.turns)
-    }
-
-    @inlinable
-    public static prefix func - (value: Self) -> Self {
-        Self(-value.turns)
+        Self(exactly: lhs.turns - rhs.turns)
     }
 }
 
