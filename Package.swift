@@ -19,7 +19,8 @@ let package = Package(
         .package(
             url: "https://github.com/rule-codes/pair",
             branch: "main"
-        )
+        ),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -42,6 +43,7 @@ let package = Package(
                 .target(name: "Direction"),
                 .target(name: "Direction Test Support"),
                 .product(name: "Pair", package: "pair"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/Direction Tests"
         ),

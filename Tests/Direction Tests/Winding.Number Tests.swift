@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import Direction
@@ -39,14 +40,14 @@ extension `Winding.Number Tests` {
             #expect(Direction.Winding.Number(exactly: .min + 1) - 1 == Direction.Winding.Number(exactly: .min))
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A sum past the largest count stops the program`() async {
             await #expect(processExitsWith: .failure) {
                 print(Direction.Winding.Number(exactly: .max) + 1)
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A difference past the smallest count stops the program`() async {
             await #expect(processExitsWith: .failure) {
                 print(Direction.Winding.Number(exactly: .min) - 1)
