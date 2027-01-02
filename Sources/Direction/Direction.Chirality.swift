@@ -36,8 +36,6 @@ extension Direction.Chirality {
 
     public static var standard: Self { .right }
 
-    // swift-linter:disable:next compound identifier
-    // REASON: `directX` names the handedness convention of Microsoft DirectX (Direct3D), a product name, not two words.
     public static var directX: Self { .left }
 }
 
